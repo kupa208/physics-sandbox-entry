@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ToppleWorks — a physics sandbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    background: #101820; color: #eef3f7;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  header {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px; background: #18242f; border-bottom: 2px solid #26394a;
+  }
+  header h1 { font-size: 20px; letter-spacing: 0.4px; margin-right: 4px; }
+  header h1 .boom { color: #f2a03d; }
+  .group { display: flex; align-items: center; gap: 6px; }
+  .group .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8fb0c7; margin-right: 2px; }
+  button {
+    font: inherit; font-size: 13.5px; cursor: pointer;
+    background: #22374a; color: #eef3f7; border: 1px solid #35526b;
+    border-radius: 8px; padding: 6px 10px;
+  }
+  button:hover { background: #2b4761; }
+  button.on { background: #f2a03d; border-color: #f2a03d; color: #1c1305; font-weight: 700; }
+  #hud { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+  #chaosWrap { width: 130px; height: 12px; background: #0c141b; border: 1px solid #35526b; border-radius: 6px; overflow: hidden; }
+  #chaosBar { height: 100%; width: 0%; background: linear-gradient(90deg, #57b24a, #f2a03d, #e2483d); transition: width 120ms; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #tools {
+    width: 118px; background: #141f29; border-right: 2px solid #26394a;
+    display: flex; flex-direction: column; gap: 7px; padding: 10px 9px;
+  }
+  #tools .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8fb0c7; }
+  #tools button { text-align: left; font-size: 14px; padding: 8px 9px; }
+  #tools .hint { margin-top: auto; font-size: 11.5px; line-height: 1.5; color: #8fb0c7; }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center; background: #0b1117; min-width: 0; }
+  canvas { width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; }
+  footer {
+    padding: 6px 12px; font-size: 12.5px; color: #8fb0c7;
+    background: #18242f; border-top: 2px solid #26394a;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Topple<span class="boom">Works</span></h1>
+  <div class="group">
+    <span class="label">Build a scene</span>
+    <button data-scene="tower">🗼 Tower</button>
+    <button data-scene="domino">🎴 Dominoes</button>
+    <button data-scene="pyramid">🔺 Pyramid</button>
+    <button data-scene="jump">🚗 Car jump</button>
+  </div>
+  <div class="group">
+    <button id="gravityBtn">🌍 Gravity: Earth</button>
+    <button id="pauseBtn">⏸ Pause</button>
+    <button id="soundBtn" class="on">🔊 Sound</button>
+    <button id="clearBtn">🧹 Clear</button>
+  </div>
+  <div id="hud">
+    <span>📦 <b id="objCount">0</b> objects</span>
+    <span>CHAOS</span>
+    <div id="chaosWrap"><div id="chaosBar"></div></div>
+  </div>
+</header>
+<main>
+  <nav id="tools">
+    <span class="label">Tools</span>
+    <button data-tool="grab" class="on">✋ Grab</button>
+    <button data-tool="ball">🔴 Ball</button>
+    <button data-tool="crate">📦 Crate</button>
+    <button data-tool="plank">🪵 Plank</button>
+    <button data-tool="ramp">📐 Ramp</button>
+    <button data-tool="bomb">💣 Bomb</button>
+    <button data-tool="eraser">🧽 Eraser</button>
+    <p class="hint">Plank &amp; ramp: drag to draw them. Grab: drag a thing and let go to fling it. Keys 1–7 switch tools, space pauses.</p>
+  </nav>
+  <div id="stage">
+    <canvas id="cv" width="1280" height="720"></canvas>
+  </div>
+</main>
+<footer>Build something tall. Then press Bomb. Everything runs on a hand-rolled physics engine — no libraries, no network.</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
